@@ -1,12 +1,29 @@
-# Ventas e inventario entre centro de distribución y locales
+# Sistema de ventas e inventario entre centro de distribución y locales
 
-Trabajo práctico integrador de Desarrollo de Aplicaciones con Objetos, tema 3. Aplicación web con Python, Django, plantillas HTML y SQLite. La interfaz usa el nombre de demostración **Nexo**.
+Aplicación web desarrollada como trabajo práctico integrador de **Desarrollo de Aplicaciones con Objetos (TPI DAO)**. Permite gestionar operaciones entre un centro de distribución y distintos locales. La interfaz usa **Nexo** como nombre de demostración.
 
-Incluye compras, inventario, reposición, bultos, remitos, recepción, devoluciones logísticas, ventas, cobros, comprobantes internos, devoluciones comerciales, caja y cuatro reportes. Aplica los dos patrones elegidos por el grupo: **State** para los ciclos de bultos y remitos y **Strategy** para los cuatro reportes. Ver [patrones y participantes](docs/patrones.md).
+## Funcionalidades
 
-## Inicio en Windows
+- Gestión de compras, inventario y reposición de productos.
+- Preparación y seguimiento de bultos y remitos, recepción de mercadería y devoluciones logísticas.
+- Registro de ventas, cobros, comprobantes internos, devoluciones comerciales y operaciones de caja.
+- Reportes de ingresos, margen, existencias y rechazos.
 
-Desde esta carpeta, con Python 3.12 o superior:
+## Tecnologías y diseño
+
+- **Backend:** Python y Django.
+- **Interfaz:** plantillas HTML, CSS y JavaScript.
+- **Base de datos:** SQLite.
+- **Patrones de diseño:** DAO para el acceso a datos, State para los ciclos de bultos y remitos, y Strategy para los reportes.
+- **Organización:** capas de dominio, aplicación, infraestructura y presentación.
+
+## Requisitos
+
+- Python 3.12 o superior.
+
+## Ejecución local en Windows
+
+Desde la carpeta del proyecto, ejecutá:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -16,59 +33,37 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
-Abrir [la aplicación local](http://127.0.0.1:8000/). Si el entorno y los datos ya están preparados, basta el último comando. También puede ejecutarse `iniciar.ps1`.
+Luego abrí http://127.0.0.1:8000/.
 
-El comando `datos_demo` exige una base vacía y nunca elimina ni reinicia información existente. Crea cinco cuentas de ejemplo:
-
-| Usuario | Rol | Ubicación |
-| --- | --- | --- |
-| admin_cd | Administrador CD | Centro de distribución |
-| admin_norte | Administrador local | Local Norte |
-| vendedor_norte | Vendedor | Local Norte |
-| admin_sur | Administrador local | Local Sur |
-| vendedor_sur | Vendedor | Local Sur |
-
-Contraseña de las cuentas de demostración: `DemoNexo2026!`. Se puede elegir otra al cargar el escenario con `manage.py datos_demo --password "UnaClaveDeDemostracion"`.
-
-## Estructura
-
-```text
-config/                   Configuración Django y composición de adaptadores
-src/dominio/              Entidades y reglas Python independientes de Django
-src/aplicacion/           Casos de uso, puertos y reportes
-src/infraestructura/      DAO, mapeadores, unidad de trabajo y modelos ORM
-src/presentacion/         Vistas, formularios, rutas, plantillas y estilos
-tests/                    Pruebas unitarias, procesos, web y concurrencia
-docs/                     Análisis, decisiones, modelos, contratos y manual
-docs/fuentes/             Material original y presentación completada del grupo 21
-```
-
-La separación se implementa por responsabilidad, sin crear paquetes vacíos para cada entidad. Los agregados persistentes están agrupados en los modelos ORM; las reglas puras y entidades de dominio usadas por los servicios están en módulos de dominio. Los detalles del límite entre ambos están documentados en [arquitectura](docs/arquitectura.md).
-
-## Verificación
+El comando `datos_demo` carga un escenario de prueba en una base vacía. No elimina ni reinicia información existente. Para definir otra contraseña para las cuentas de demostración, podés pasarla al comando:
 
 ```powershell
-.\.venv\Scripts\python.exe manage.py check
-.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
-.\.venv\Scripts\python.exe manage.py test tests
+.\.venv\Scripts\python.exe manage.py datos_demo --password "TuClaveDePrueba"
 ```
 
-Las pruebas usan una base de datos de prueba y no cambian la demostración. Cubren permisos, stock, barrera de verificación del remito, rechazos, cancelaciones, devoluciones, atomicidad, inmutabilidad, reintentos, reportes y competencia por el último stock.
+La aplicación está configurada para desarrollo y demostración local; no está publicada como servicio en Internet.
+
+## Estructura del proyecto
+
+```text
+config/                  Configuración de Django y composición de adaptadores
+src/dominio/             Entidades y reglas del dominio
+src/aplicacion/          Casos de uso, puertos y reportes
+src/infraestructura/     DAO, mapeadores, persistencia y unidad de trabajo
+src/presentacion/        Vistas, formularios, rutas, plantillas y estilos
+tests/                   Pruebas de dominio, procesos, web y concurrencia
+docs/                     Arquitectura, patrones, modelos y manual
+```
 
 ## Documentación
 
-- [Análisis completo del material](docs/analisis.md).
-- [Decisiones confirmadas](docs/decisiones.md).
-- [Arquitectura y límites de dependencia](docs/arquitectura.md).
-- [Patrones State y Strategy](docs/patrones.md).
-- [Contratos de los casos de uso](docs/casos-de-uso.md).
-- [DER actualizado y diagramas](docs/modelo/README.md).
-- [Trazabilidad contra la consigna](docs/trazabilidad.md).
-- [Manual y recorrido de demostración](docs/manual.md).
-- [Resultados de verificación](docs/verificacion.md).
+- [Arquitectura](docs/arquitectura.md)
+- [Patrones de diseño](docs/patrones.md)
+- [Contratos de los casos de uso](docs/casos-de-uso.md)
+- [Modelo de datos y diagramas](docs/modelo/README.md)
+- [Manual de uso y recorrido de demostración](docs/manual.md)
+- [Análisis del proyecto](docs/analisis.md)
 
-## Configuración
+## Alcance de la demostración
 
-`.env.example` documenta las variables disponibles; se configuran en el entorno de PowerShell, no se cargan automáticamente desde un archivo. El plazo de devolución es de 30 días y la zona horaria es Buenos Aires. Los importes se guardan en centavos enteros.
-
-La configuración incluida sirve para desarrollo y demostración local. No se realizó publicación en Internet ni integración con ARCA, bancos, tarjetas, correo u otros servicios externos. Los pagos electrónicos son registros internos; los comprobantes no tienen validez fiscal. Para ejecución sin `DEBUG` se exige una clave privada configurada en el entorno.
+Los pagos electrónicos y comprobantes son registros internos de la aplicación. No se integra con bancos, tarjetas ni ARCA, y los comprobantes no tienen validez fiscal.
